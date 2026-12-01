@@ -1,0 +1,137 @@
+.navbar-size {
+  width: 95%;
+  margin: 0 auto;
+}
+nav {
+  background-color: #2E7D32;
+}
+nav .brand-logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-weight: 500;
+}
+.main-body {
+  background-color: #F1F8E9;
+  min-height: calc(100vh - 64px);
+  padding-bottom: 40px;
+}
+#heading {
+  color: #1B5E20;
+  font-weight: 500;
+}
+
+.recipe-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 0 2rem;
+}
+
+#heading {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.08;
+  margin: 0 0 1rem;
+}
+
+.recipe-hero p,
+.recipe-meta {
+  font-size: 1.1rem;
+}
+
+.recipe-hero img {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.add-recipe-button {
+  margin-top: 0.75rem;
+  background-color: #9a440a;
+}
+
+.add-recipe-button:hover,
+.add-recipe-button:focus {
+  background-color: #793407;
+}
+
+.recipe-toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.recipe-toolbar h2,
+#form-heading {
+  font-size: 1.8rem;
+  margin: 0 0 0.4rem;
+  color: #1b5e20;
+}
+
+.recipe-toolbar label,
+#recipe-form label {
+  color: #304334;
+  font-size: 1rem;
+}
+
+.recipe-toolbar select {
+  margin-top: 0.25rem;
+  padding: 0.35rem;
+  border: 1px solid #aabfa8;
+  border-radius: 4px;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.recipe-grid .card {
+  margin: 0;
+  border-radius: 8px;
+}
+
+.recipe-grid summary {
+  cursor: pointer;
+  color: #185023;
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+.number-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 1rem;
+}
+
+#form-error {
+  color: #9a261c;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .recipe-hero {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .recipe-hero img {
+    max-height: 165px;
+  }
+
+  .recipe-toolbar {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  nav .brand-logo {
+    font-size: 1.55rem;
+    white-space: nowrap;
+  }
+}

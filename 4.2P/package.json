@@ -1,0 +1,18 @@
+{
+  "name": "sit725-42p-student-recipes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student Recipes from SIT725 Task 3.2P, backed by MongoDB for Task 4.2P",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "materialize-css": "1.0.0",
+    "mongoose": "^8.24.0"
+  }
+}
