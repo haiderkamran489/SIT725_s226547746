@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haider’s Books Catalog</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f7f5ee;
+      color: #20342a;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 38rem;
+      margin: 3rem auto;
+      padding: 0 1.25rem;
+    }
+
+    h1 {
+      margin: 0 0 1.25rem;
+      color: #235b44;
+      font: bold clamp(2rem, 6vw, 3rem)/1.15 Georgia, serif;
+    }
+
+    ul {
+      padding-inline-start: 1.25rem;
+    }
+
+    li {
+      padding: .65rem .25rem;
+      border-bottom: 1px solid #cdd9d0;
+    }
+
+    li::marker {
+      color: #235b44;
+    }
+
+    li span {
+      display: block;
+      color: #43574c;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Haider’s Books Catalog</h1>
+    <p id="status" role="status">Loading books…</p>
+    <ul id="books"></ul>
+  </main>
+
+  <script>
+    const list = document.getElementById('books');
+    const status = document.getElementById('status');
+
+    function render(books) {
+      for (const book of books) {
+        const item = document.createElement('li');
+        const title = document.createElement('strong');
+        const author = document.createElement('span');
+
+        title.textContent = book.title;
+        author.textContent = book.author;
+        item.append(title, author);
+        list.appendChild(item);
+      }
+    }
+
+    async function loadBooks() {
+      try {
+        const response = await fetch('/api/books');
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const body = await response.json();
+        render(body.data);
+        status.textContent = body.data.length ? '' : 'No books found.';
+        status.hidden = body.data.length > 0;
+      } catch (error) {
+        console.error('Error fetching books:', error);
+        status.textContent = 'Could not load books. Try refreshing the page.';
+      }
+    }
+
+    loadBooks();
+  </script>
+</body>
+</html>
