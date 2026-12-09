@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books Catalogue | s226547746</title>
+  <style>
+    body {
+      margin: 0;
+      color: #18202a;
+      background: #fff;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 44rem;
+      margin: 3rem auto;
+      padding: 0 1.25rem;
+    }
+
+    h1, h2 {
+      line-height: 1.2;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    #load-books {
+      padding: .55rem .85rem;
+      border: 0;
+      border-radius: .25rem;
+      background: #15506b;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    #book-list {
+      padding-left: 1.3rem;
+    }
+
+    #book-list li {
+      padding-block: .25rem;
+    }
+
+    #book-list button {
+      padding: .16rem .2rem;
+      border: 0;
+      background: transparent;
+      color: #15506b;
+      text-align: left;
+      text-decoration: underline;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #15506b;
+      outline-offset: 3px;
+    }
+
+    #book-details {
+      margin-top: 1.5rem;
+      padding-top: .75rem;
+      border-top: 1px solid #cdd6db;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .4rem 1rem;
+    }
+
+    dt {
+      font-weight: 600;
+    }
+
+    dd {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Books Catalogue developed by s226547746</h1>
+    <p>Click the button below to get all books from the server.</p>
+    <button type="button" id="load-books">Get all books</button>
+    <p id="list-status" role="status" hidden></p>
+    <ul id="book-list"></ul>
+
+    <section id="book-details" aria-labelledby="details-heading" aria-live="polite" hidden>
+      <h2 id="details-heading">Book details</h2>
+      <p id="detail-status" role="status" hidden></p>
+      <dl id="detail-fields"></dl>
+    </section>
+  </main>
+
+  <script>
+    const loadButton = document.querySelector('#load-books');
+    const listStatus = document.querySelector('#list-status');
+    const list = document.querySelector('#book-list');
+    const details = document.querySelector('#book-details');
+    const detailStatus = document.querySelector('#detail-status');
+    const fields = document.querySelector('#detail-fields');
+
+    let detailRequest = 0;
+
+    function showStatus(element, message) {
+      element.textContent = message;
+      element.hidden = !message;
+    }
+
+    async function getData(url) {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const body = await response.json();
+      return body.data;
+    }
+
+    function renderList(books) {
+      for (const book of books) {
+        const row = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = `${book.title} ${book.price} AUD`;
+        button.addEventListener('click', () => loadBook(book.id));
+        row.append(button);
+        list.append(row);
+      }
+    }
+
+    function renderDetails(book) {
+      const entries = [
+        ['Title', book.title],
+        ['Author', book.author],
+        ['Year', book.year],
+        ['Genre', book.genre],
+        ['Summary', book.summary],
+        ['Price (AUD)', book.price],
+      ];
+
+      for (const [label, value] of entries) {
+        const term = document.createElement('dt');
+        const description = document.createElement('dd');
+        term.textContent = label;
+        description.textContent = value;
+        fields.append(term, description);
+      }
+    }
+
+    async function loadBooks() {
+      loadButton.disabled = true;
+      detailRequest += 1;
+      details.hidden = true;
+      fields.replaceChildren();
+      list.replaceChildren();
+      showStatus(listStatus, 'Loading books…');
+
+      try {
+        const books = await getData('/api/books');
+        renderList(books);
+        showStatus(listStatus, books.length ? '' : 'No books found.');
+      } catch {
+        showStatus(listStatus, 'Could not load books. Try again.');
+      } finally {
+        loadButton.disabled = false;
+      }
+    }
+
+    async function loadBook(id) {
+      const request = ++detailRequest;
+      details.hidden = false;
+      fields.replaceChildren();
+      showStatus(detailStatus, 'Loading book details…');
+
+      try {
+        const book = await getData(`/api/books/${encodeURIComponent(id)}`);
+        if (request === detailRequest) {
+          renderDetails(book);
+          showStatus(detailStatus, '');
+        }
+      } catch {
+        if (request === detailRequest) {
+          showStatus(detailStatus, 'Could not load book details. Try again.');
+        }
+      }
+    }
+
+    loadButton.addEventListener('click', loadBooks);
+  </script>
+</body>
+</html>
